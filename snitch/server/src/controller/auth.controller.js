@@ -39,10 +39,19 @@ export const register = async (req,res) => {
             httpOnly:true
         })
 
+        await userModel.findByIdAndUpdate(user._id,{
+            refreshToken
+        })
+
         res.status(201).json({
             message:"User registered successfully",
             data:{
-                
+                user:{
+                    email: user.email,
+                    name: user.name,
+                    id: user._id
+                },
+                accessToken
             }
         })
 
@@ -51,4 +60,9 @@ export const register = async (req,res) => {
             message:"Internal server error"
         })
     }
+}
+
+
+export const login = async (req,res) => {
+    
 }
