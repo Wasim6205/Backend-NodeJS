@@ -31,6 +31,7 @@ export const registerValidator = [
 export const loginValidator = [
     body('email')
         .exists().withMessage("Email is required").bail()
+        .isEmail().withMessage("Enter valid email address")
         .trim()
         .isEmail().withMessage("Enter valid email address"),
     body("password")
@@ -42,7 +43,7 @@ export const loginValidator = [
             const errors = validationResult(req)
             if(!errors.isEmpty()){
                 return res.status(400).json({
-                    message:"Invalid Request",
+                    message:"Invalid data",
                     errors:errors.array()
                 })
             }
