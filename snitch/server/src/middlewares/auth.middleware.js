@@ -1,7 +1,7 @@
 import { readAccessToken } from "../utils/auth.utils.js"
 
 export const authenticate = (req,res,next) => {
-    const accessToken = req.headers.Authorization?.split(" ")[1] || req.headers.authorization?.split(" ")[1]
+    const accessToken = req.headers.authorization?.split(" ")[1] || req.headers.authorization?.split(" ")[1]
 
     if(!accessToken){
         return res.status(400).json({
