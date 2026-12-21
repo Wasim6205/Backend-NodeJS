@@ -20,3 +20,13 @@ export const authenticate = (req,res,next) => {
     }
     
 }
+
+
+export const authenticateSeller = (req,res,next) => {
+    if(req.user.role !== "seller"){
+        return res.status(403).json({
+            message: "Forbidden: Only sellers can perform this action"
+        })
+    }
+    next()
+}
